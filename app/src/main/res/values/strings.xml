@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Bookworm</string>
+    <string name="library">Library</string>
+    <string name="authors">Authors</string>
+    <string name="series">Series</string>
+    <string name="calendar">Calendar</string>
+    <string name="search">Search</string>
+    <string name="play_abs">Play in Audiobookshelf</string>
+    <string name="open_web">Open in browser</string>
+    <string name="sign_out">Sign out</string>
+    <string name="server">Server</string>
+</resources>

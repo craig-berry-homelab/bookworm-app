@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_library" android:icon="@drawable/ic_library" android:title="@string/library" />
+    <item android:id="@+id/tab_authors" android:icon="@drawable/ic_person" android:title="@string/authors" />
+    <item android:id="@+id/tab_series" android:icon="@drawable/ic_series" android:title="@string/series" />
+    <item android:id="@+id/tab_calendar" android:icon="@drawable/ic_event" android:title="@string/calendar" />
+</menu>
