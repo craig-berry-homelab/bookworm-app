@@ -9,4 +9,5 @@
     <string name="open_web">Open in browser</string>
     <string name="sign_out">Sign out</string>
     <string name="server">Server</string>
+    <string name="settings">Settings</string>
 </resources>

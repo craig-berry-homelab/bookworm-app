@@ -100,6 +100,29 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Back from Settings: pick up any changed filters, sorts and calendar choices. */
+    override fun onRestart() {
+        super.onRestart()
+        if (!Api.signedIn) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
+        syncFilterChips()
+        updateWatchChip()
+        render()
+    }
+
+    private fun syncFilterChips() {
+        b.filters.check(when (prefs.getString("filter", "all")) {
+            "owned" -> R.id.fOwned; "wanted" -> R.id.fWanted; "listening" -> R.id.fListening; else -> R.id.fAll
+        })
+        b.seriesFilters.check(when (prefs.getString("series_filter", "all")) {
+            "incomplete" -> R.id.sIncomplete; "complete" -> R.id.sComplete; else -> R.id.sAll
+        })
+        b.calendarFilters.check(if (prefs.getBoolean("calendar_recent", false)) R.id.cRecent else R.id.cUpcoming)
+    }
+
     private fun showTab() {
         b.toolbar.setTitle(tab.title)
         b.filters.visibility = if (tab == Tab.LIBRARY) View.VISIBLE else View.GONE
@@ -348,13 +371,7 @@ class MainActivity : AppCompatActivity() {
             R.id.open_web -> Abs.openUrl(this, Api.webUrl(when (tab) {
                 Tab.LIBRARY -> "/library/"; Tab.AUTHORS -> "/authors/"; Tab.SERIES -> "/series/"; Tab.CALENDAR -> "/calendar"
             }))
-            R.id.sign_out -> AlertDialog.Builder(this)
-                .setMessage("Sign out of ${Api.server}?")
-                .setPositiveButton("Sign out") { _, _ ->
-                    Api.signOut()
-                    startActivity(Intent(this, LoginActivity::class.java))
-                    finish()
-                }.setNegativeButton("Cancel", null).show()
+            R.id.settings -> SettingsActivity.start(this)
             else -> return super.onOptionsItemSelected(item)
         }
         return true

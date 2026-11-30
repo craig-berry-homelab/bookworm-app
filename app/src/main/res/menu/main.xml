@@ -6,5 +6,5 @@
         app:showAsAction="always|collapseActionView" />
     <item android:id="@+id/sort" android:icon="@drawable/ic_sort" android:title="Sort" app:showAsAction="ifRoom" />
     <item android:id="@+id/open_web" android:title="@string/open_web" app:showAsAction="never" />
-    <item android:id="@+id/sign_out" android:title="@string/sign_out" app:showAsAction="never" />
+    <item android:id="@+id/settings" android:title="@string/settings" app:showAsAction="never" />
 </menu>
